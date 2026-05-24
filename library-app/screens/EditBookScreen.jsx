@@ -31,7 +31,7 @@ export default function EditBookScreen({ route, navigation }) {
       setLoading(true);
       await booksApi.update(book.id, form);
       Alert.alert('Success', 'Book updated successfully.');
-      navigation.navigate('Home');
+      navigation.navigate('Main', { screen: 'BookList' });
     } catch (err) {
       if (err.response?.status === 422) setErrors(err.response.data.errors ?? {});
       else Alert.alert('Error', 'Something went wrong.');

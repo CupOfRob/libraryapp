@@ -21,7 +21,7 @@ export default function BookDetailScreen({ route, navigation }) {
         { text: 'Cancel', style: 'cancel' },
         { text: 'Yes, Delete', style: 'destructive', onPress: async () => {
           await booksApi.delete(id);
-          navigation.navigate('BookList');
+          navigation.navigate('Main', { screen: 'BookList' });
         }},
       ]
     );
